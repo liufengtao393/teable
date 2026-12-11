@@ -1,6 +1,7 @@
 import { getPostgresTransaction } from '@teable/v2-adapter-db-postgres-shared';
 import type { PostgresSqlExecutionDiagnostics } from '@teable/v2-adapter-db-postgres-shared';
 import {
+  startOperationAttribution,
   ActorId,
   BaseId,
   domainError,
@@ -980,6 +981,7 @@ export class ComputedUpdateWorker {
 
           const baseContext: IExecutionContext = {
             actorId: actorIdResult.value,
+            operationAttribution: startOperationAttribution(),
             tracer: params.tracer,
             requestId: params.requestId,
           };
@@ -1054,6 +1056,7 @@ export class ComputedUpdateWorker {
 
           const context: IExecutionContext = {
             actorId: actorIdResult.value,
+            operationAttribution: startOperationAttribution(),
             tracer: params.tracer,
             requestId: params.requestId,
           };
@@ -1671,7 +1674,12 @@ export class ComputedUpdateWorker {
     relayWorkerId?: string,
     cancellation?: ComputedTaskExecutionCancellation
   ): Promise<Result<boolean, DomainError>> {
-    const context: IExecutionContext = { actorId, tracer, requestId };
+    const context: IExecutionContext = {
+      actorId,
+      operationAttribution: startOperationAttribution(),
+      tracer,
+      requestId,
+    };
     const runLogContext = {
       computedRunId: computedTask.runId,
       computedOriginRunIds: computedTask.originRunIds,
@@ -2680,7 +2688,12 @@ export class ComputedUpdateWorker {
     relayWorkerId?: string,
     cancellation?: ComputedTaskExecutionCancellation
   ): Promise<Result<boolean, DomainError>> {
-    const context: IExecutionContext = { actorId, tracer, requestId };
+    const context: IExecutionContext = {
+      actorId,
+      operationAttribution: startOperationAttribution(),
+      tracer,
+      requestId,
+    };
     const runLogContext = {
       computedRunId: task.runId,
       computedTaskId: task.id,
@@ -3026,7 +3039,12 @@ export class ComputedUpdateWorker {
     relayWorkerId?: string,
     cancellation?: ComputedTaskExecutionCancellation
   ): Promise<Result<boolean, DomainError>> {
-    const context: IExecutionContext = { actorId, tracer, requestId };
+    const context: IExecutionContext = {
+      actorId,
+      operationAttribution: startOperationAttribution(),
+      tracer,
+      requestId,
+    };
     const runLogContext = {
       computedRunId: task.runId,
       computedTaskId: task.id,

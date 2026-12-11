@@ -800,6 +800,7 @@ export class HybridWithOutboxStrategy implements IUpdateStrategy {
     // Preserve requestId for ShareDB src matching.
     const dispatchContext: IExecutionContext = {
       actorId: context.actorId,
+      operationAttribution: context.operationAttribution,
       tracer: context.tracer,
       requestId: context.requestId,
     };
